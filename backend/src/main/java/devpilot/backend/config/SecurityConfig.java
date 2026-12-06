@@ -1,5 +1,6 @@
 package devpilot.backend.config;
 
+import devpilot.backend.security.GithubOAuth2UserService;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -23,10 +24,14 @@ import org.springframework.security.web.authentication.SimpleUrlAuthenticationSu
 
 @Configuration
 @EnableWebSecurity
-@RequiredArgsConstructor
 public class SecurityConfig {
 
-   private final OAuth2UserService<OAuth2UserRequest, OAuth2User> GithubOAuth2UserService;
+   private final GithubOAuth2UserService githubOAuth2UserService;
+
+    public SecurityConfig(GithubOAuth2UserService githubOAuth2UserService) {
+        this.githubOAuth2UserService = githubOAuth2UserService;
+    }
+
 
     @Bean
     SecurityFilterChain securityFilterChain(
@@ -58,7 +63,7 @@ public class SecurityConfig {
                 )
                 .oauth2Login(oauth -> oauth
                         .userInfoEndpoint(userInfo -> userInfo
-                                .userService(GithubOAuth2UserService)
+                                .userService(githubOAuth2UserService)
                         )
                         .successHandler(oauth2SuccessHandler)
                         .failureHandler(oauth2FailureHandler)
