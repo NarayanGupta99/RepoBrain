@@ -1,7 +1,7 @@
 package devpilot.backend.security;
 
 import devpilot.backend.entity.User;
-import devpilot.backend.service.UserService;
+import devpilot.backend.services.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;

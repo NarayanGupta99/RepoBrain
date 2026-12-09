@@ -1,4 +1,4 @@
-package devpilot.backend.service;
+package devpilot.backend.services;
 import devpilot.backend.entity.User;
 import devpilot.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;

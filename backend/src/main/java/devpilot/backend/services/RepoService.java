@@ -1,4 +1,4 @@
-package devpilot.backend.service;
+package devpilot.backend.services;
 
 import devpilot.backend.dto.responsedto.IndexStatusResponse;
 import devpilot.backend.dto.responsedto.RepositoryResponse;
@@ -6,7 +6,7 @@ import devpilot.backend.entity.Repository;
 import devpilot.backend.entity.User;
 import devpilot.backend.exceptions.NotFoundException;
 import devpilot.backend.repository.RepositoryRepository;
-import devpilot.backend.service.github.GithubApiClient;
+import devpilot.backend.services.github.GithubApiClient;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

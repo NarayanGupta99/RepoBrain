@@ -1,4 +1,4 @@
-package devpilot.backend.service.github;
+package devpilot.backend.services.github;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.ParameterizedTypeReference;

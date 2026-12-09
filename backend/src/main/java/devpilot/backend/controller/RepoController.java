@@ -4,7 +4,7 @@ package devpilot.backend.controller;
 import devpilot.backend.dto.responsedto.IndexStatusResponse;
 import devpilot.backend.dto.responsedto.RepositoryResponse;
 import devpilot.backend.security.CurrentUser;
-import devpilot.backend.service.RepoService;
+import devpilot.backend.services.RepoService;
 
 import lombok.RequiredArgsConstructor;
 

@@ -1,4 +1,4 @@
-package devpilot.backend.service.github;
+package devpilot.backend.services.github;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
