@@ -74,7 +74,6 @@ public class CodeChunker {
             String filePath,
             String language,
             int chunkIndex) {
-
         Map<String, Object> metadata = new HashMap<>(chunk.getMetadata());
 
         metadata.put(RagSettings.METADATA_REPO_ID, repoId);

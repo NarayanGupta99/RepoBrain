@@ -16,6 +16,8 @@ public class AppConfig {
     RestClient.Builder restClientBuilder() {
         return  RestClient.builder();
     }
+
+
     @Bean(name = "indexingExecutor")
     Executor indexingExecutor() {
         ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
