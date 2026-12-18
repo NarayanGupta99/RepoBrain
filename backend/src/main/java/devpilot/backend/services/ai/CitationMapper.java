@@ -37,23 +37,36 @@ public class CitationMapper {
     }
 
     private static String stringVal(Object value) {
-        return value == null ? "" : String.valueOf(value);
+        return value == null ? null : String.valueOf(value);
     }
 
-    private static int intVal(Object value) {
-
+    private static Integer intVal(Object value) {
         if (value instanceof Number number) {
             return number.intValue();
-        }
-
-        if (value == null) {
-            return 0;
         }
 
         try {
             return Integer.parseInt(String.valueOf(value));
         } catch (NumberFormatException e) {
-            return 0;
+            return null;
+        }
+
+
+    }
+    public List<CitationDto> fromJson(String json) {
+        if (json == null || json.isBlank()) {
+            return List.of();
+        }
+
+        try {
+            return jsonMapper.readValue(
+                    json,
+                    jsonMapper.getTypeFactory()
+                            .constructCollectionType(List.class, CitationDto.class)
+            );
+        } catch (JacksonException e) {
+            return List.of();
         }
     }
+
 }

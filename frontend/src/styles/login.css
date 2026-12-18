@@ -1,0 +1,248 @@
+.login {
+  --peak: #80572a;
+  --floor: #100e08;
+  --sky-color: #14130e;
+  --sky-edge: #332b17;
+  --sky-text: #fff9e8;
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  background: var(--sky-color);
+  color: var(--sky-text);
+}
+[data-theme='light'] .login {
+  --peak: #dfc580;
+  --floor: #a87335;
+  --sky-color: #fffef7;
+  --sky-edge: #fdfbd4;
+  --sky-text: #262216;
+}
+.login header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 3.7vh, 48px) 5vw;
+}
+.login header button {
+  border-radius: 50%;
+  border: 1px solid var(--pipe-line);
+  color: var(--soft);
+  height: 39px;
+  width: 39px;
+}
+.sky,
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sky {
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 55% 7% at 50% 79%,
+      #fffef0 0%,
+      #fdfbd4e6 11%,
+      #d4af3733 60%,
+      transparent 86%
+    ),
+    radial-gradient(ellipse 52% 22% at 50% 80%, #ffe796 0%, #d4af37b3 38%, transparent 100%),
+    radial-gradient(ellipse 72% 47% at 50% 89%, #ce8946ad, transparent 100%),
+    linear-gradient(var(--sky-color) 12%, var(--sky-edge));
+}
+.stars {
+  opacity: 0.68;
+  background-image:
+    radial-gradient(1.25px 1.25px at 10% 20%, #fdfbd4, transparent),
+    radial-gradient(1.2px 1.2px at 55% 89%, #bdb76b, transparent),
+    radial-gradient(1.6px 1.6px at 88% 77%, #fff9e1, transparent),
+    radial-gradient(1px 1px at 35% 37%, #d4af37, transparent);
+  background-size:
+    179px 167px,
+    117px 129px,
+    271px 249px,
+    63px 91px;
+  mask-image: radial-gradient(ellipse at center, transparent 12%, #000 65%);
+  animation: twinkle 7s alternate infinite;
+}
+@keyframes twinkle {
+  to {
+    opacity: 0.36;
+  }
+}
+.orbital {
+  position: absolute;
+  top: 81%;
+  width: max(107vw, 920px);
+  height: 91%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.orbit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #d4af3738;
+  border-radius: 50%;
+  transform: rotate(-14deg);
+  animation: drift 16s ease-in-out infinite alternate;
+}
+.orbit-1 {
+  inset: 11% 0;
+  transform: rotate(12deg);
+  border-color: #bdb76b30;
+  animation-delay: -6s;
+}
+.orbit-2 {
+  inset: -14% -12%;
+  transform: rotate(3deg);
+  border-color: #bdb76b24;
+  animation-delay: -12s;
+}
+@keyframes drift {
+  to {
+    translate: 0 14px;
+  }
+}
+.orbit i {
+  position: absolute;
+  top: 9.2%;
+  left: 21%;
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fdfbd4;
+  box-shadow:
+    0 0 8px 2px #d4af37,
+    0 0 24px 6px #ce8946;
+}
+.orbit i + i {
+  left: calc(79% - 6px);
+  background: #fdfbd4;
+  box-shadow: 0 0 10px 3px #d4af37;
+}
+.terrain {
+  width: 100%;
+  height: 46%;
+  min-height: 160px;
+  position: absolute;
+  bottom: -1%;
+  left: 0;
+  filter: drop-shadow(0 -6px 17px #ce894655);
+}
+.ridge {
+  filter: drop-shadow(0 0 4px #ffe3a3);
+}
+.sign-in {
+  text-align: center;
+  margin: auto 0;
+  padding: 24px 18px max(27vh, 148px);
+  animation: enter 0.6s ease-out;
+}
+.sign-in h1 {
+  font-weight: 680;
+  font-size: clamp(56px, min(7.6vw, 11vh), 112px);
+  line-height: 1.01;
+  letter-spacing: -0.049em;
+}
+.sign-in h1 span {
+  background: linear-gradient(105deg, #ce8946, #d4af37 55%, #fdfbd4);
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+  padding: 0 0.08em 0.09em 0;
+}
+[data-theme='light'] .sign-in h1 span {
+  background-image: linear-gradient(100deg, #95501d, #88600a, #676329);
+}
+.sign-in > p {
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+  color: var(--soft);
+  margin: 18px auto 31px;
+  max-width: 510px;
+}
+.github-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 23px;
+  border-radius: 13px;
+  letter-spacing: -0.25px;
+  background: var(--sky-text);
+  color: var(--sky-color);
+  font-weight: 650;
+  font-size: 15px;
+  box-shadow: 0 4px 30px #d4af3733;
+}
+.github-login svg:last-child:not(:first-child) {
+  margin-left: 9px;
+  transition: transform 0.2s;
+}
+.github-login:hover {
+  box-shadow: 0 4px 38px #ce89466e;
+  transform: translateY(-2px);
+}
+.github-login:hover svg:last-child:not(:first-child) {
+  transform: translateX(3px);
+}
+.login-error {
+  margin: -10px auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--danger);
+  font-size: 13px;
+  max-width: 410px;
+}
+@media (max-width: 660px) {
+  .login header {
+    padding: 24px;
+  }
+  .wide-break {
+    display: none;
+  }
+  .sign-in {
+    padding-bottom: 29vh;
+  }
+  .sign-in h1 {
+    font-size: clamp(36px, 12.6vw, 75px);
+  }
+  .sign-in > p {
+    max-width: 365px;
+    margin: 15px auto 26px;
+  }
+  .terrain {
+    width: 144%;
+    left: -22%;
+    height: 38%;
+  }
+  .orbital {
+    width: 154vw;
+    top: 85%;
+    mask-image: linear-gradient(transparent, #000 32%);
+  }
+  .sky {
+    background-position: center 5vh;
+    background-repeat: no-repeat;
+  }
+}
+@media (max-height: 660px) {
+  .sign-in {
+    padding: 10px 18px 128px;
+  }
+  .sign-in h1 {
+    font-size: clamp(39px, 8.5vh, 54px);
+  }
+  .sign-in > p {
+    margin: 12px auto 18px;
+  }
+}

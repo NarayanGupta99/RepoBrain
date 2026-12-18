@@ -64,13 +64,13 @@ public class RepoService {
             repo.setLanguage(
                     remote.get("language") != null
                             ? String.valueOf(remote.get("language"))
-                            : null
+                            : ""
             );
 
             repo.setHtmlUrl(
                     remote.get("html_url") != null
                             ? String.valueOf(remote.get("html_url"))
-                            : null
+                            : ""
             );
 
             repo.setDescription(
@@ -118,7 +118,7 @@ public class RepoService {
         Repository repo = requireOwned(repoId, userId);
 
         return new IndexStatusResponse(
-                repo.getUserId(),
+                repo.getId(),
                 repo.getIndexStatus(),
                 repo.getFilesTotal(),
                 repo.getFilesProcessed(),
@@ -129,7 +129,7 @@ public class RepoService {
     }
     public RepositoryResponse toResponse(Repository repo) {
         return new RepositoryResponse(
-                repo.getUserId(),
+                repo.getId(),
                 repo.getGithubRepoId(),
                 repo.getOwner(),
                 repo.getName(),

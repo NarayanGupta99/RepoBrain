@@ -33,3 +33,9 @@ build/
 
 ##remove
 .idea/
+
+### Local secrets (never commit) ###
+.env.local
+*.env.local
+.env
+*.env

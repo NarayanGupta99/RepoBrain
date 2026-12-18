@@ -47,7 +47,7 @@ public class SecurityConfig {
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/api/auth/login-url",
+                                "/api/auth/login",
                                 "/oauth2/**",
                                 "/login/oauth2/**"
                         )

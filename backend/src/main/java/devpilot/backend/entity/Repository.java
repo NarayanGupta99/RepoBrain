@@ -10,18 +10,27 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "repositories" , uniqueConstraints =  @UniqueConstraint(columnNames = {"user_id",
-        "github_repo_id"}))
-@Getter @Setter
+@Table(
+        name = "repositories",
+        uniqueConstraints = @UniqueConstraint(
+                columnNames = {"user_id", "github_repo_id"}
+        )
+)
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 public class Repository {
+
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(nullable = false, updatable = false)
+    private UUID id;
+
+    @Column(name = "user_id", nullable = false)
     private UUID userId;
 
-    @Column(name = "github_repo_id", nullable = false, unique = true)
+    @Column(name = "github_repo_id", nullable = false)
     private Long githubRepoId;
 
     @Column(nullable = false, length = 100)
@@ -49,7 +58,7 @@ public class Repository {
     @Column(name = "index_status", nullable = false, length = 30)
     private IndexStatus indexStatus = IndexStatus.PENDING;
 
-    @Column(name="language" , nullable = false)
+    @Column(name = "language", nullable = false)
     private String language;
 
     @Column(name = "indexed_at")
@@ -92,5 +101,4 @@ public class Repository {
     void onUpdate() {
         updatedAt = Instant.now();
     }
-
 }
